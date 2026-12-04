@@ -45,6 +45,11 @@ button:hover {
     min-width: 24px;
 }
 
+#workspaces button.taskbar-window {
+    min-width: 0;
+    padding: 0;
+}
+
 #workspaces button.active,
 #workspaces button.focused {
     background-color: transparent;
