@@ -139,6 +139,18 @@ hl.bind(mainMod .. " + mouse:273", hl.dsp.window.resize(), { mouse = true })
 hl.bind(mainMod .. " + W", hl.dsp.group.toggle())
 hl.bind(mainMod .. " + Tab", hl.dsp.group.next())
 hl.bind(mainMod .. " + SHIFT + Tab", hl.dsp.group.prev())
+for tab = 1, 5 do
+    hl.bind("F" .. tab, function()
+        local window = hl.get_active_window()
+        local group = window and window.group
+        if not group then
+            return { pass_event = true }
+        end
+        if group.size > 1 and tab <= group.size then
+            hl.dispatch(hl.dsp.group.active({ index = tab }))
+        end
+    end, { description = "Focus group tab " .. tab })
+end
 hl.bind(mainMod .. " + CTRL + right", hl.dsp.window.move({ into_group = "right" }))
 hl.bind(mainMod .. " + CTRL + left", hl.dsp.window.move({ into_group = "left" }))
 hl.bind(mainMod .. " + CTRL + up", hl.dsp.window.move({ into_group = "up" }))

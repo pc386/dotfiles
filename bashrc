@@ -9,6 +9,14 @@ alias ls='ls --color=auto'
 alias grep='grep --color=auto'
 PS1='\W\$ '
 
+# Consume Alacritty's unused F5–F11 sequences at the Bash prompt.
+if [[ $TERM == alacritty ]]; then
+  for function_key_code in 15 17 18 19 20 21 23; do
+    bind '"\e['"$function_key_code"'~": ""'
+  done
+  unset function_key_code
+fi
+
 #my stuff
 alias cls=clear
 alias wakeptr=~/Documents/scripts/wakeptr.sh
